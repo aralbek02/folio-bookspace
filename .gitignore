@@ -1,0 +1,15 @@
+node_modules/
+.next/
+out/
+.vercel/
+.env*
+!.env.example
+*.log
+.DS_Store
+Thumbs.db
+*.tsbuildinfo
+preview/
+report/
+qa_evidence/
+*_DRAFT_*.docx
+*_FINAL_*.docx

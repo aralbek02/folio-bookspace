@@ -12,7 +12,7 @@ export function BookCard({ book, saved, onSave, onDetails }: {
     <article className="book-card group min-w-0">
       <div className="cover-frame relative overflow-hidden">
         <button type="button" className="cover-open" onClick={() => onDetails(book)} aria-label={`View details for ${book.title}`}><BookCover book={book}/></button>
-        <button type="button" className={`save-float ${saved ? 'is-saved' : ''}`} onClick={() => onSave(book.id)} aria-label={`${saved ? 'Remove' : 'Add'} ${book.title} ${saved ? 'from' : 'to'} reading list`} aria-pressed={saved}>
+        <button type="button" className={`save-float ${saved ? 'is-saved' : ''}`} onClick={() => onSave(book.id)} aria-label={`Save ${book.title} to reading list`} aria-pressed={saved}>
           {saved ? <BookmarkCheck size={17} aria-hidden="true"/> : <Bookmark size={17} aria-hidden="true"/>}
         </button>
       </div>

@@ -6,36 +6,41 @@
 **Course:** Introduction to Web Design, Manash Kozybayev North Kazakhstan University, International Campus  
 **Instructor:** Semenyuk Vladislav
 
-## Live links
+## Live Links
 
-- **GitHub:** `ADD_REAL_PUBLIC_GITHUB_URL_AFTER_PUBLICATION`
-- **Vercel:** `ADD_REAL_PUBLIC_VERCEL_URL_AFTER_PUBLICATION`
+- **Live Production Website (Vercel):** https://folio-bookspace.vercel.app
+- **Public Source Repository (GitHub):** https://github.com/aralbek02/folio-bookspace
 
-**Status:** Ready for local setup and agent-assisted publication. These placeholders must be replaced only after the URLs have been tested. No production deployment is claimed in this starter copy.
+## Purpose & Target Audience
 
-## Purpose
+FOLIO — BookSpace is a calm, editorial-style frontend book discovery library built for students and readers who want to browse curated titles, search by title or author, filter by genre, sort results, inspect accessible book details, and maintain a personal reading shelf without account registration or clutter. It is an academic frontend demonstration and does not host, sell, or distribute copyrighted books.
 
-FOLIO is a calm, editorial-style frontend library where users can discover books, filter by genre, search by author or title, compare items, open accessible book-detail dialogs, and save titles to a reading list. It is a student demonstration product and does not host or distribute copyrighted books.
+## Implemented Features
 
-## Features
+- **12 typed book entries** in `data/books.ts` (`Book` and `BookGenre` TypeScript types), exceeding the required minimum of 10 items.
+- **Instant search & empty state:** case-insensitive filtering across title, author, and genre with a clear no-results view (`No stories found.`) and one-click reset (`Show all books`).
+- **Six genre filters:** `All books`, `Classics`, `Fiction`, `Adventure`, `Philosophy`, and `Sci-fi` with `aria-pressed` state and no page reloads.
+- **Four sorting modes:** `Our picks`, `Highest rated`, `Title A–Z`, and `Newest first`.
+- **Accessible native `<dialog>` details view (`BookDetailsDialog`):** displays cover, author, genre, editorial rating, page count, synopsis, takeaway, and save toggle; supports close via `X`, `Escape`, and backdrop light-dismiss (`closedby="any"` with pointer-coordinate fallback), automatic focus return, and `overscroll-behavior: contain`.
+- **Personal reading shelf (`ReadingShelf`) & `localStorage` persistence:** add/remove books from cards or the modal without duplicate IDs, live header counters synced across navigation and shelf buttons, `localStorage` persistence (`folio-reading-shelf-v1`) with validation/deduplication and `try/catch` private-mode safety, plus an intentional empty-shelf view.
+- **Editorial recommendations & original CSS book covers (`BookCover`):** three highlighted picks (`Start with these.`) and 12 original CSS-only typographic covers with zero external image dependencies.
+- **Responsive & accessible UI:** tested across `360px`, `390px`, `768px`, `1280px`, and `1440px` viewports with zero horizontal scrolling, skip-to-main-content link, explicit form labels, WCAG AA contrast, `:focus-visible` outlines, `prefers-reduced-motion`, and `forced-colors` fallbacks.
 
-- 12 typed book objects in `data/books.ts` (exceeds the required 10).
-- Search by title, author, or genre with a no-results state.
-- Six genre filters (including All books) and four sorting options.
-- Responsive 4-/3-/2-column catalogue and responsive hero.
-- Save and remove books from a persistent personal reading list (localStorage; no account needed).
-- Accessible native `<dialog>` detail panel with cover, summary and reading motivation.
-- Intentionally empty reading-list state, keyboard focus styles, skip link and reduced-motion rules.
-- Three or more typed reusable React components: BookCover, BookCard, BookDetailsDialog, ReadingShelf.
-- Original CSS-only decorative book covers; no third-party image downloads or attribution uncertainties.
+## Reusable Components
 
-## Technology
+- `components/LibraryApp.tsx` — coordinates search, genre filter, sort order, saved shelf state, `localStorage` hydration, and navigation between Discover and My shelf.
+- `components/BookCard.tsx` — typed catalogue card with cover button, bookmark toggle (`aria-pressed`), genre/rating metadata, title button, and author.
+- `components/BookCover.tsx` — reusable CSS typographic book jacket component supporting 12 color themes.
+- `components/BookDetailsDialog.tsx` — accessible native `<dialog>` detail modal with light-dismiss fallback and reading-list toggle.
+- `components/ReadingShelf.tsx` — saved reading list view with item removal, detail trigger, and empty state.
 
-Next.js App Router, React, TypeScript, Tailwind CSS, custom CSS, Flexbox, CSS Grid, Lucide React, browser localStorage.
+## Technology Stack
 
-## Local setup
+Next.js 15 (App Router), React 19, TypeScript 5 (strict mode), Tailwind CSS 3, custom CSS (`app/globals.css`), Flexbox, CSS Grid, Lucide React, and browser `localStorage`. No backend, database, authentication, or payments are required.
 
-Use Node.js LTS (Node 20.9+). Run inside **this project folder**:
+## Local Setup & Verification
+
+Prerequisites: **Node.js 20.9+** (verified on Node.js `v22.24.0` LTS and npm `10.9.9`).
 
 ```bash
 npm install
@@ -44,27 +49,17 @@ npm run build
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
+Open http://localhost:3000 in your browser. On Windows, helper scripts `01_INSTALL_AND_BUILD_WINDOWS.cmd` and `02_START_SITE_WINDOWS.cmd` are also included.
 
-**Important:** The initial ZIP does not contain `package-lock.json` because dependencies could not be fetched in the creation environment. `npm install` will create the lockfile. Keep `package-lock.json` in Git after a successful install; do not commit `node_modules`, `.next`, or `.env` files.
+## Verified Build & QA Checks
 
-## Manual acceptance checklist
+- `npm run typecheck` (`tsc --noEmit`): passed with 0 errors.
+- `npm run build` (`next build`, Next.js `15.5.29`): passed with 0 errors; static route `/` prerendered.
+- Real-browser QA across `360×800`, `390×844`, `768×1024`, `1280×900`, and `1440×900`: verified all 12 scenarios (catalogue, search & empty state, 6 genre filters, 4 sorts, modal open/save/Escape/X/backdrop & focus return, shelf persistence across reload & empty shelf, keyboard navigation, zero horizontal overflow, and 0 console/network errors).
+- Published publicly on GitHub (`main` branch) and deployed automatically to Vercel Production (`Ready`).
 
-1. Search: type `Austen` then `zzz-nothing`; confirm matching and empty results.
-2. Genres: filter Sci-fi, Classics, Philosophy; verify visible titles.
-3. Sort: choose rating, title A-Z, newest; check order changes.
-4. Details: open a card, press Escape, open again and close using X/backdrop.
-5. Reading list: save book, open My shelf, remove book and confirm empty state.
-6. Persistence: save book, reload browser, confirm it stays saved (if storage is enabled).
-7. Responsive: test widths of 360, 390, 768, 1280 and 1440 pixels; verify no horizontal overflow.
-8. Terminal: `npm run typecheck` and `npm run build` must succeed before publication.
+## Originality & Academic Scope
 
-## Repository and Vercel
+Book covers are drawn exclusively with CSS typographic shapes, and synopses are brief original editorial summaries rather than copyrighted book excerpts.
 
-The GitHub repository must be public and include meaningful commits, a README with **real** project links, source files and lockfile. Vercel should import **this Next.js project** (not the standalone preview), use production branch `main`, and have a publicly accessible Ready deployment. Update the report only after verification.
-
-## Originality and data
-
-Book cover concepts are drawn with CSS using a uniform set of typographic elements. Descriptions are brief original editorial summaries, not book excerpts. This educational catalogue contains no sales, payments, accounts, or backend.
-
-© 2026 Қуанышев Аралбек · Academic demonstration project.
+© 2026 Қуанышев Аралбек · ИСУ-25-2-2 · Academic demonstration project.
